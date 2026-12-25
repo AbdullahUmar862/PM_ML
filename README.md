@@ -1,3 +1,12 @@
+---
+title: Pakistan PM2.5 Estimation
+emoji: 🌫️
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_port: 7860
+---
+
 # Satellite-Based PM2.5 Air Pollution Estimation for Pakistan Using Machine Learning
 
 **Final Year Project — Department of Computer Science, Rachna College of Engineering and Technology (A Constituent College of UET Lahore)**  
