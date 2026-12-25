@@ -1,7 +1,7 @@
 // Real FastAPI data layer. Connects directly to backend/main.py.
 // Set VITE_API_URL in .env to point to a different backend host.
-export const API = (import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000').replace(/\/$/, '');
-export const IS_SAMPLE = false;
+export const API = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+export const IS_SAMPLE = !API;
 
 export const DISTRICTS = [
   ['lahore', 'Lahore', 'لاہور', 'punjab', 31.55, 74.34, 'Lahore'],
@@ -26,6 +26,43 @@ export const DISTRICTS = [
   ['muzaffarabad', 'Muzaffarabad', 'مظفرآباد', 'ajk', 34.37, 73.47, 'Islamabad'],
 ].map(([id, en, ur, province, lat, lon, cityKey]) => ({ id, en, ur, province, lat, lon, cityKey }));
 
+export function createDemoHistory(days = 30) {
+  const dates = Array.from({ length: days }, (_, i) => {
+    const date = new Date();
+    date.setUTCHours(0, 0, 0, 0);
+    date.setUTCDate(date.getUTCDate() - (days - 1 - i));
+    return date.toISOString().slice(0, 10);
+  });
+  const basePm25 = {
+    lahore: 86, faisalabad: 79, gujranwala: 72, rawalpindi: 58,
+    multan: 82, bahawalpur: 76, sargodha: 69, sialkot: 64,
+    islamabad: 55, peshawar: 68, abbottabad: 43, dikhan: 71,
+    karachi: 61, hyderabad: 67, sukkur: 74, quetta: 49,
+    gwadar: 46, gilgit: null, skardu: null, muzaffarabad: 52,
+  };
+
+  const series = {};
+  for (const district of DISTRICTS) {
+    const base = basePm25[district.id];
+    series[district.id] = dates.map((date, i) => ({
+      date,
+      pm25: base === null ? null : Math.max(10, Math.round((base + Math.sin(i / 3 + district.lat) * 8 + (i % 5) * 2) * 10) / 10),
+      measured_pm25: base === null ? null : null,
+      predicted_pm25: base === null ? null : base,
+      source_type: base === null ? 'no_monitor' : 'model_estimate',
+    }));
+  }
+
+  return {
+    dates,
+    series,
+    source: 'Demo preview - configure VITE_API_URL for live project data',
+    model_name: 'Demo',
+    is_sample: true,
+    aqi_standard: 'US-EPA-2024',
+  };
+}
+
 async function fetchJson(path, options) {
   const res = await fetch(`${API}${path}`, options);
   if (!res.ok) {
@@ -36,7 +73,14 @@ async function fetchJson(path, options) {
   return res.json();
 }
 
-export const getHistory = (days = 30, mode = 'live') => fetchJson(`/history?days=${days}&mode=${mode}`);
+export const getHistory = async (days = 30, mode = 'live') => {
+  if (!API) return createDemoHistory(days);
+  try {
+    return await fetchJson(`/history?days=${days}&mode=${mode}`);
+  } catch {
+    return createDemoHistory(days);
+  }
+};
 export const getLivePredict = (cityId, modelName, refresh = false) => {
   const params = new URLSearchParams();
   if (modelName) params.set('model_name', modelName);
