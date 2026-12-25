@@ -25,6 +25,7 @@ from typing import Optional
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from backend.app.database.db import DB_PATH, get_conn, init_and_seed_db
 from backend.app.schemas.models import PredictRequest, PredictResponse
@@ -737,3 +738,8 @@ def get_figure(filename: str):
     if not fp.exists() or fp.suffix.lower() != ".png":
         raise HTTPException(status_code=404, detail="Figure not found")
     return FileResponse(fp, media_type="image/png")
+
+
+FRONTEND_DIR = ROOT / "frontend" / "dist"
+if FRONTEND_DIR.is_dir():
+    app.mount("/", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="frontend")

@@ -1,7 +1,8 @@
 // Real FastAPI data layer. Connects directly to backend/main.py.
 // Set VITE_API_URL in .env to point to a different backend host.
-export const API = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
-export const IS_SAMPLE = !API;
+const configuredApi = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+export const API = configuredApi || (import.meta.env.PROD ? '' : 'http://127.0.0.1:8000');
+export const IS_SAMPLE = false;
 
 export const DISTRICTS = [
   ['lahore', 'Lahore', 'لاہور', 'punjab', 31.55, 74.34, 'Lahore'],
@@ -74,7 +75,6 @@ async function fetchJson(path, options) {
 }
 
 export const getHistory = async (days = 30, mode = 'live') => {
-  if (!API) return createDemoHistory(days);
   try {
     return await fetchJson(`/history?days=${days}&mode=${mode}`);
   } catch {
