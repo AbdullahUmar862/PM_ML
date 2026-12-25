@@ -1,0 +1,364 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "date": "2024-12-31",
+    "model_name": "XGBoost_Tuned",
+    "model_version": "2.0.0",
+    "aqi_standard": "US EPA 24-hour PM2.5 AQI (May 2024 revision)",
+    "source_resolutions": {
+      "MODIS_MAIAC_AOD": "~1 km (daily, native)",
+      "Sentinel_5P_TROPOMI": "~5.5 x 3.5 km (daily, native)",
+      "ERA5_Land_ERA5": "~9 to 28 km (daily, native)",
+      "WorldPop": "~100 m to 1 km (annual)"
+    },
+    "note": "Resampling coarser inputs to 1 km does not add new spatial detail. Unmonitored high-altitude areas carry explicit out-of-domain warnings."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          71.53775,
+          34.00585
+        ]
+      },
+      "properties": {
+        "location_id": 8088,
+        "station_name": "Peshawar",
+        "city": "Peshawar",
+        "province": "Khyber Pakhtunkhwa",
+        "date": "2024-12-31",
+        "source_type": "model_estimate",
+        "measured_pm25": null,
+        "predicted_pm25": 248.3,
+        "lower_90": 104.65,
+        "upper_90": 587.25,
+        "pm25_ugm3": 248.3,
+        "aqi": 346,
+        "category_id": "hazardous",
+        "category_label": "Hazardous",
+        "model_used": "XGBoost_Tuned",
+        "out_of_domain": false,
+        "aod_055": 0.261
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          67.0091,
+          24.8415
+        ]
+      },
+      "properties": {
+        "location_id": 8156,
+        "station_name": "Karachi",
+        "city": "Karachi",
+        "province": "Sindh",
+        "date": "2024-12-31",
+        "source_type": "model_estimate",
+        "measured_pm25": null,
+        "predicted_pm25": 99.75,
+        "lower_90": 41.7,
+        "upper_90": 236.73,
+        "pm25_ugm3": 99.75,
+        "aqi": 182,
+        "category_id": "unhealthy",
+        "category_label": "Unhealthy",
+        "model_used": "XGBoost_AllDays",
+        "out_of_domain": true,
+        "aod_055": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.11822,
+          33.7235
+        ]
+      },
+      "properties": {
+        "location_id": 8634,
+        "station_name": "US Diplomatic Post: Islamabad",
+        "city": "Islamabad",
+        "province": "Islamabad Capital Territory",
+        "date": "2024-12-31",
+        "source_type": "model_estimate",
+        "measured_pm25": null,
+        "predicted_pm25": 148.68,
+        "lower_90": 62.43,
+        "upper_90": 352.19,
+        "pm25_ugm3": 148.68,
+        "aqi": 224,
+        "category_id": "very",
+        "category_label": "Very unhealthy",
+        "model_used": "XGBoost_Tuned",
+        "out_of_domain": false,
+        "aod_055": 0.453
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.33589,
+          31.56008
+        ]
+      },
+      "properties": {
+        "location_id": 8664,
+        "station_name": "US Diplomatic Post: Lahore",
+        "city": "Lahore",
+        "province": "Punjab",
+        "date": "2024-12-31",
+        "source_type": "model_estimate",
+        "measured_pm25": null,
+        "predicted_pm25": 298.34,
+        "lower_90": 125.86,
+        "upper_90": 705.33,
+        "pm25_ugm3": 298.34,
+        "aqi": 446,
+        "category_id": "hazardous",
+        "category_label": "Hazardous",
+        "model_used": "XGBoost_AllDays",
+        "out_of_domain": false,
+        "aod_055": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.11602,
+          33.72561
+        ]
+      },
+      "properties": {
+        "location_id": 233470,
+        "station_name": "Islamabad",
+        "city": "Islamabad",
+        "province": "Islamabad Capital Territory",
+        "date": "2024-12-31",
+        "source_type": "model_estimate",
+        "measured_pm25": null,
+        "predicted_pm25": 148.87,
+        "lower_90": 62.51,
+        "upper_90": 352.64,
+        "pm25_ugm3": 148.87,
+        "aqi": 224,
+        "category_id": "very",
+        "category_label": "Very unhealthy",
+        "model_used": "XGBoost_Tuned",
+        "out_of_domain": false,
+        "aod_055": 0.453
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          67.05825,
+          24.81105
+        ]
+      },
+      "properties": {
+        "location_id": 1894633,
+        "station_name": "Karachi, Pakistan",
+        "city": "Karachi",
+        "province": "Sindh",
+        "date": "2024-12-31",
+        "source_type": "model_estimate",
+        "measured_pm25": null,
+        "predicted_pm25": 107.45,
+        "lower_90": 44.96,
+        "upper_90": 254.9,
+        "pm25_ugm3": 107.45,
+        "aqi": 187,
+        "category_id": "unhealthy",
+        "category_label": "Unhealthy",
+        "model_used": "XGBoost_AllDays",
+        "out_of_domain": false,
+        "aod_055": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.34396,
+          31.54815
+        ]
+      },
+      "properties": {
+        "location_id": 1894641,
+        "station_name": "Lahore",
+        "city": "Lahore",
+        "province": "Punjab",
+        "date": "2024-12-31",
+        "source_type": "model_estimate",
+        "measured_pm25": null,
+        "predicted_pm25": 281.65,
+        "lower_90": 118.79,
+        "upper_90": 665.95,
+        "pm25_ugm3": 281.65,
+        "aqi": 413,
+        "category_id": "hazardous",
+        "category_label": "Hazardous",
+        "model_used": "XGBoost_AllDays",
+        "out_of_domain": false,
+        "aod_055": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          67.16176,
+          24.96093
+        ]
+      },
+      "properties": {
+        "location_id": 3089895,
+        "station_name": "Soomra Society, Scheme 33, Karachi",
+        "city": "Karachi",
+        "province": "Sindh",
+        "date": "2024-12-31",
+        "source_type": "model_estimate",
+        "measured_pm25": null,
+        "predicted_pm25": 73.77,
+        "lower_90": 30.69,
+        "upper_90": 175.43,
+        "pm25_ugm3": 73.77,
+        "aqi": 164,
+        "category_id": "unhealthy",
+        "category_label": "Unhealthy",
+        "model_used": "XGBoost_Tuned",
+        "out_of_domain": false,
+        "aod_055": 0.436
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          67.16176,
+          24.96093
+        ]
+      },
+      "properties": {
+        "location_id": 3182341,
+        "station_name": "Soomra Society, Scheme 33, Karachi",
+        "city": "Karachi",
+        "province": "Sindh",
+        "date": "2024-12-31",
+        "source_type": "model_estimate",
+        "measured_pm25": null,
+        "predicted_pm25": 73.77,
+        "lower_90": 30.69,
+        "upper_90": 175.43,
+        "pm25_ugm3": 73.77,
+        "aqi": 164,
+        "category_id": "unhealthy",
+        "category_label": "Unhealthy",
+        "model_used": "XGBoost_Tuned",
+        "out_of_domain": false,
+        "aod_055": 0.436
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          67.16176,
+          24.96093
+        ]
+      },
+      "properties": {
+        "location_id": 3213801,
+        "station_name": "Soomra Society, Scheme 33, Karachi",
+        "city": "Karachi",
+        "province": "Sindh",
+        "date": "2024-12-31",
+        "source_type": "model_estimate",
+        "measured_pm25": null,
+        "predicted_pm25": 73.77,
+        "lower_90": 30.69,
+        "upper_90": 175.43,
+        "pm25_ugm3": 73.77,
+        "aqi": 164,
+        "category_id": "unhealthy",
+        "category_label": "Unhealthy",
+        "model_used": "XGBoost_Tuned",
+        "out_of_domain": false,
+        "aod_055": 0.436
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.52885,
+          32.42431
+        ]
+      },
+      "properties": {
+        "location_id": 3292849,
+        "station_name": "Farhan Shah Labs",
+        "city": "Sialkot_area",
+        "province": "Punjab",
+        "date": "2024-12-31",
+        "source_type": "model_estimate",
+        "measured_pm25": null,
+        "predicted_pm25": 333.45,
+        "lower_90": 140.74,
+        "upper_90": 788.17,
+        "pm25_ugm3": 333.45,
+        "aqi": 500,
+        "category_id": "hazardous",
+        "category_label": "Hazardous",
+        "model_used": "XGBoost_AllDays",
+        "out_of_domain": false,
+        "aod_055": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          66.93902,
+          30.27172
+        ]
+      },
+      "properties": {
+        "location_id": 40849,
+        "station_name": "BUITEMS Quetta (PurpleAir Supplementary)",
+        "city": "Quetta",
+        "province": "Balochistan",
+        "date": "2024-12-31",
+        "source_type": "supplementary_sensor",
+        "measured_pm25": 12.9,
+        "predicted_pm25": 61.65,
+        "pm25_ugm3": 12.9,
+        "aqi": 58,
+        "category_id": "moderate",
+        "category_label": "Moderate",
+        "model_used": "XGBoost_AllDays",
+        "out_of_domain": true,
+        "doa_warning": "High-altitude arid basin (~1,680 m, pressure ~830 hPa) outside plains training range (918\u20131016 hPa)."
+      }
+    }
+  ]
+}

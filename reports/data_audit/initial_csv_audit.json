@@ -1,0 +1,1434 @@
+[
+  {
+    "file": "data/raw/drive_master/Master_Clean_v1.csv",
+    "sizeBytes": 2938372,
+    "rows": 9162,
+    "cols": 31,
+    "headers": [
+      "location_id",
+      "station_name",
+      "latitude",
+      "longitude",
+      "sensor_id",
+      "pm25",
+      "unit",
+      "date",
+      "year",
+      "AOD",
+      "Aerosol_Index",
+      "CO",
+      "Elevation",
+      "Land_Cover",
+      "NDVI",
+      "NO2",
+      "boundary_layer_height",
+      "dewpoint_temperature_2m",
+      "latitude_satellite",
+      "longitude_satellite",
+      "station_name_satellite",
+      "surface_pressure",
+      "temperature_2m",
+      "total_precipitation",
+      "u_component_of_wind_10m",
+      "v_component_of_wind_10m",
+      "station_name_worldpop",
+      "latitude_worldpop",
+      "longitude_worldpop",
+      "worldpop_cell_population",
+      "is_2022"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 9,
+    "stationCountById": 11,
+    "stationRowCounts": {
+      "Karachi, Pakistan": 93,
+      "Lahore": 399,
+      "Islamabad": 866,
+      "Soomra Society, Scheme 33, Karachi": 20,
+      "Farhan Shah Labs": 32,
+      "Peshawar": 1958,
+      "Karachi": 1981,
+      "US Diplomatic Post: Islamabad": 1838,
+      "US Diplomatic Post: Lahore": 1975
+    },
+    "dateRange": [
+      "2019-05-22",
+      "2024-12-30"
+    ],
+    "yearCounts": {
+      "2019": 872,
+      "2020": 1451,
+      "2021": 1409,
+      "2022": 1653,
+      "2023": 1582,
+      "2024": 2195
+    },
+    "pm25": {
+      "valid": 8310,
+      "min": 0,
+      "max": 985,
+      "mean": 75.93
+    },
+    "missing": {
+      "pm25": 852,
+      "AOD": 4311,
+      "Aerosol_Index": 1670,
+      "CO": 4735,
+      "Elevation": 1653,
+      "Land_Cover": 1653,
+      "NDVI": 1653,
+      "NO2": 3449,
+      "dewpoint_temperature_2m": 2074,
+      "latitude_satellite": 1653,
+      "longitude_satellite": 1653,
+      "station_name_satellite": 1653,
+      "surface_pressure": 2074,
+      "temperature_2m": 2074,
+      "total_precipitation": 2074,
+      "u_component_of_wind_10m": 2074,
+      "v_component_of_wind_10m": 2074
+    },
+    "neg9999": {}
+  },
+  {
+    "file": "data/raw/drive_master/Master_Clean_v2.csv",
+    "sizeBytes": 2311488,
+    "rows": 9162,
+    "cols": 19,
+    "headers": [
+      "location_id",
+      "station_name",
+      "latitude",
+      "longitude",
+      "pm25",
+      "date",
+      "year",
+      "NDVI",
+      "AOD_055",
+      "NO2",
+      "CO",
+      "Aerosol_Index",
+      "temperature_2m",
+      "dewpoint_temperature_2m",
+      "u_component_of_wind_10m",
+      "v_component_of_wind_10m",
+      "surface_pressure",
+      "total_precipitation",
+      "boundary_layer_height"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 9,
+    "stationCountById": 11,
+    "stationRowCounts": {
+      "Karachi, Pakistan": 93,
+      "Lahore": 399,
+      "Islamabad": 866,
+      "Soomra Society, Scheme 33, Karachi": 20,
+      "Farhan Shah Labs": 32,
+      "Peshawar": 1958,
+      "Karachi": 1981,
+      "US Diplomatic Post: Islamabad": 1838,
+      "US Diplomatic Post: Lahore": 1975
+    },
+    "dateRange": [
+      "2019-05-22",
+      "2024-12-30"
+    ],
+    "yearCounts": {
+      "2019": 872,
+      "2020": 1451,
+      "2021": 1409,
+      "2022": 1653,
+      "2023": 1582,
+      "2024": 2195
+    },
+    "pm25": {
+      "valid": 8310,
+      "min": 0,
+      "max": 985,
+      "mean": 75.93
+    },
+    "missing": {
+      "pm25": 852,
+      "NDVI": 1653,
+      "AOD_055": 3832,
+      "NO2": 2192,
+      "CO": 3770,
+      "Aerosol_Index": 17
+    },
+    "neg9999": {}
+  },
+  {
+    "file": "data/raw/drive_master/Pakistan_PM25_Master_Training_Dataset.csv",
+    "sizeBytes": 3015290,
+    "rows": 9162,
+    "cols": 37,
+    "headers": [
+      "location_id",
+      "station_name",
+      "latitude",
+      "longitude",
+      "sensor_id",
+      "pm25",
+      "unit",
+      "date",
+      "year",
+      "AOD",
+      "Aerosol_Index",
+      "CO",
+      "Elevation",
+      "Land_Cover",
+      "NDVI",
+      "NO2",
+      "boundary_layer_height",
+      "dewpoint_temperature_2m",
+      "latitude_satellite",
+      "longitude_satellite",
+      "station_name_satellite",
+      "surface_pressure",
+      "temperature_2m",
+      "total_precipitation",
+      "u_component_of_wind_10m",
+      "v_component_of_wind_10m",
+      "boundary_layer_height_2022",
+      "dewpoint_temperature_2m_2022",
+      "surface_pressure_2022",
+      "temperature_2m_2022",
+      "total_precipitation_2022",
+      "u_component_of_wind_10m_2022",
+      "v_component_of_wind_10m_2022",
+      "station_name_worldpop",
+      "latitude_worldpop",
+      "longitude_worldpop",
+      "worldpop_cell_population"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 9,
+    "stationCountById": 11,
+    "stationRowCounts": {
+      "Karachi, Pakistan": 93,
+      "Lahore": 399,
+      "Islamabad": 866,
+      "Soomra Society, Scheme 33, Karachi": 20,
+      "Farhan Shah Labs": 32,
+      "Peshawar": 1958,
+      "Karachi": 1981,
+      "US Diplomatic Post: Islamabad": 1838,
+      "US Diplomatic Post: Lahore": 1975
+    },
+    "dateRange": [
+      "2019-05-22",
+      "2024-12-30"
+    ],
+    "yearCounts": {
+      "2019": 872,
+      "2020": 1451,
+      "2021": 1409,
+      "2022": 1653,
+      "2023": 1582,
+      "2024": 2195
+    },
+    "pm25": {
+      "valid": 8310,
+      "min": 0,
+      "max": 985,
+      "mean": 75.93
+    },
+    "missing": {
+      "pm25": 852,
+      "AOD": 1653,
+      "Aerosol_Index": 1653,
+      "CO": 1653,
+      "Elevation": 1653,
+      "Land_Cover": 1653,
+      "NDVI": 1653,
+      "NO2": 1653,
+      "boundary_layer_height": 1653,
+      "dewpoint_temperature_2m": 3363,
+      "latitude_satellite": 1653,
+      "longitude_satellite": 1653,
+      "station_name_satellite": 1653,
+      "surface_pressure": 3363,
+      "temperature_2m": 3363,
+      "total_precipitation": 3363,
+      "u_component_of_wind_10m": 3363,
+      "v_component_of_wind_10m": 3363,
+      "boundary_layer_height_2022": 7509,
+      "dewpoint_temperature_2m_2022": 7873,
+      "surface_pressure_2022": 7873,
+      "temperature_2m_2022": 7873,
+      "total_precipitation_2022": 7873,
+      "u_component_of_wind_10m_2022": 7873,
+      "v_component_of_wind_10m_2022": 7873
+    },
+    "neg9999": {
+      "AOD": 2658,
+      "Aerosol_Index": 17,
+      "CO": 3082,
+      "NO2": 1796
+    }
+  },
+  {
+    "file": "data/raw/drive_master/WorldPop_station_features_2019_2024.csv",
+    "sizeBytes": 234544,
+    "rows": 3510,
+    "cols": 6,
+    "headers": [
+      "location_id",
+      "station_name",
+      "latitude",
+      "longitude",
+      "year",
+      "worldpop_cell_population"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 490,
+    "stationCountById": 585,
+    "stationRowCounts": null,
+    "dateRange": null,
+    "yearCounts": {
+      "2019": 585,
+      "2020": 585,
+      "2021": 585,
+      "2022": 585,
+      "2023": 585,
+      "2024": 585
+    },
+    "pm25": null,
+    "missing": {
+      "worldpop_cell_population": 90
+    },
+    "neg9999": {}
+  },
+  {
+    "file": "data/raw/ground_data/openaq_pm25_daily.csv",
+    "sizeBytes": 977474,
+    "rows": 9162,
+    "cols": 9,
+    "headers": [
+      "location_id",
+      "station_name",
+      "latitude",
+      "longitude",
+      "sensor_id",
+      "date_utc",
+      "date_local",
+      "pm25",
+      "unit"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 9,
+    "stationCountById": 11,
+    "stationRowCounts": {
+      "Peshawar": 1958,
+      "Karachi": 1981,
+      "US Diplomatic Post: Islamabad": 1838,
+      "US Diplomatic Post: Lahore": 1975,
+      "Islamabad": 866,
+      "Karachi, Pakistan": 93,
+      "Lahore": 399,
+      "Soomra Society, Scheme 33, Karachi": 20,
+      "Farhan Shah Labs": 32
+    },
+    "dateRange": [
+      "2019-05-23",
+      "2024-12-31"
+    ],
+    "yearCounts": {},
+    "pm25": {
+      "valid": 8310,
+      "min": 0,
+      "max": 985,
+      "mean": 75.93
+    },
+    "missing": {
+      "pm25": 852
+    },
+    "neg9999": {}
+  },
+  {
+    "file": "data/raw/ground_data/openaq_pm25_stations.csv",
+    "sizeBytes": 41266,
+    "rows": 585,
+    "cols": 7,
+    "headers": [
+      "location_id",
+      "station_name",
+      "locality",
+      "latitude",
+      "longitude",
+      "sensor_id",
+      "unit"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 490,
+    "stationCountById": 585,
+    "stationRowCounts": null,
+    "dateRange": null,
+    "yearCounts": {},
+    "pm25": null,
+    "missing": {
+      "locality": 583
+    },
+    "neg9999": {}
+  },
+  {
+    "file": "data/raw/modis_aod/Pakistan_MODIS_AOD_2019.csv",
+    "sizeBytes": 336047,
+    "rows": 7008,
+    "cols": 5,
+    "headers": [
+      "location_id",
+      "station_name",
+      "year",
+      "month",
+      "mean"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 490,
+    "stationCountById": 584,
+    "stationRowCounts": null,
+    "dateRange": null,
+    "yearCounts": {
+      "2019": 7008
+    },
+    "pm25": null,
+    "missing": {
+      "mean": 119
+    },
+    "neg9999": {}
+  },
+  {
+    "file": "data/raw/modis_aod/Pakistan_MODIS_AOD_2020.csv",
+    "sizeBytes": 335414,
+    "rows": 7008,
+    "cols": 5,
+    "headers": [
+      "location_id",
+      "station_name",
+      "year",
+      "month",
+      "mean"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 490,
+    "stationCountById": 584,
+    "stationRowCounts": null,
+    "dateRange": null,
+    "yearCounts": {
+      "2020": 7008
+    },
+    "pm25": null,
+    "missing": {
+      "mean": 183
+    },
+    "neg9999": {}
+  },
+  {
+    "file": "data/raw/modis_aod/Pakistan_MODIS_AOD_2021.csv",
+    "sizeBytes": 337719,
+    "rows": 7008,
+    "cols": 5,
+    "headers": [
+      "location_id",
+      "station_name",
+      "year",
+      "month",
+      "mean"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 490,
+    "stationCountById": 584,
+    "stationRowCounts": null,
+    "dateRange": null,
+    "yearCounts": {
+      "2021": 7008
+    },
+    "pm25": null,
+    "missing": {
+      "mean": 134
+    },
+    "neg9999": {}
+  },
+  {
+    "file": "data/raw/modis_aod/Pakistan_MODIS_AOD_2022.csv",
+    "sizeBytes": 340886,
+    "rows": 7008,
+    "cols": 5,
+    "headers": [
+      "location_id",
+      "station_name",
+      "year",
+      "month",
+      "mean"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 490,
+    "stationCountById": 584,
+    "stationRowCounts": null,
+    "dateRange": null,
+    "yearCounts": {
+      "2022": 7008
+    },
+    "pm25": null,
+    "missing": {
+      "mean": 168
+    },
+    "neg9999": {}
+  },
+  {
+    "file": "data/raw/modis_aod/Pakistan_MODIS_AOD_2023.csv",
+    "sizeBytes": 337501,
+    "rows": 7008,
+    "cols": 5,
+    "headers": [
+      "location_id",
+      "station_name",
+      "year",
+      "month",
+      "mean"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 490,
+    "stationCountById": 584,
+    "stationRowCounts": null,
+    "dateRange": null,
+    "yearCounts": {
+      "2023": 7008
+    },
+    "pm25": null,
+    "missing": {
+      "mean": 30
+    },
+    "neg9999": {}
+  },
+  {
+    "file": "data/raw/modis_aod/Pakistan_MODIS_AOD_2024.csv",
+    "sizeBytes": 336386,
+    "rows": 7008,
+    "cols": 5,
+    "headers": [
+      "location_id",
+      "station_name",
+      "year",
+      "month",
+      "mean"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 490,
+    "stationCountById": 584,
+    "stationRowCounts": null,
+    "dateRange": null,
+    "yearCounts": {
+      "2024": 7008
+    },
+    "pm25": null,
+    "missing": {
+      "mean": 42
+    },
+    "neg9999": {}
+  },
+  {
+    "file": "data/raw/v2_quetta/v2_quetta_sat_2019.csv",
+    "sizeBytes": 63568,
+    "rows": 365,
+    "cols": 9,
+    "headers": [
+      "system:index",
+      "AOD_055",
+      "Aerosol_Index",
+      "CO",
+      "NO2",
+      "date",
+      "location_id",
+      "station_name",
+      ".geo"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 1,
+    "stationCountById": 1,
+    "stationRowCounts": {
+      "PurpleAir_Quetta": 365
+    },
+    "dateRange": [
+      "2019-01-01",
+      "2019-12-31"
+    ],
+    "yearCounts": {},
+    "pm25": null,
+    "missing": {},
+    "neg9999": {
+      "AOD_055": 132,
+      "Aerosol_Index": 1,
+      "CO": 71,
+      "NO2": 75
+    }
+  },
+  {
+    "file": "data/raw/v2_quetta/v2_quetta_sat_2020.csv",
+    "sizeBytes": 63913,
+    "rows": 366,
+    "cols": 9,
+    "headers": [
+      "system:index",
+      "AOD_055",
+      "Aerosol_Index",
+      "CO",
+      "NO2",
+      "date",
+      "location_id",
+      "station_name",
+      ".geo"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 1,
+    "stationCountById": 1,
+    "stationRowCounts": {
+      "PurpleAir_Quetta": 366
+    },
+    "dateRange": [
+      "2020-01-01",
+      "2020-12-31"
+    ],
+    "yearCounts": {},
+    "pm25": null,
+    "missing": {},
+    "neg9999": {
+      "AOD_055": 120,
+      "CO": 70,
+      "NO2": 69
+    }
+  },
+  {
+    "file": "data/raw/v2_quetta/v2_quetta_sat_2021.csv",
+    "sizeBytes": 64268,
+    "rows": 365,
+    "cols": 9,
+    "headers": [
+      "system:index",
+      "AOD_055",
+      "Aerosol_Index",
+      "CO",
+      "NO2",
+      "date",
+      "location_id",
+      "station_name",
+      ".geo"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 1,
+    "stationCountById": 1,
+    "stationRowCounts": {
+      "PurpleAir_Quetta": 365
+    },
+    "dateRange": [
+      "2021-01-01",
+      "2021-12-31"
+    ],
+    "yearCounts": {},
+    "pm25": null,
+    "missing": {},
+    "neg9999": {
+      "AOD_055": 57,
+      "CO": 70,
+      "NO2": 39
+    }
+  },
+  {
+    "file": "data/raw/v2_quetta/v2_quetta_sat_2022.csv",
+    "sizeBytes": 63610,
+    "rows": 365,
+    "cols": 9,
+    "headers": [
+      "system:index",
+      "AOD_055",
+      "Aerosol_Index",
+      "CO",
+      "NO2",
+      "date",
+      "location_id",
+      "station_name",
+      ".geo"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 1,
+    "stationCountById": 1,
+    "stationRowCounts": {
+      "PurpleAir_Quetta": 365
+    },
+    "dateRange": [
+      "2022-01-01",
+      "2022-12-31"
+    ],
+    "yearCounts": {},
+    "pm25": null,
+    "missing": {},
+    "neg9999": {
+      "AOD_055": 94,
+      "CO": 84,
+      "NO2": 60
+    }
+  },
+  {
+    "file": "data/raw/v2_quetta/v2_quetta_sat_2023.csv",
+    "sizeBytes": 63413,
+    "rows": 365,
+    "cols": 9,
+    "headers": [
+      "system:index",
+      "AOD_055",
+      "Aerosol_Index",
+      "CO",
+      "NO2",
+      "date",
+      "location_id",
+      "station_name",
+      ".geo"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 1,
+    "stationCountById": 1,
+    "stationRowCounts": {
+      "PurpleAir_Quetta": 365
+    },
+    "dateRange": [
+      "2023-01-01",
+      "2023-12-31"
+    ],
+    "yearCounts": {},
+    "pm25": null,
+    "missing": {},
+    "neg9999": {
+      "AOD_055": 90,
+      "CO": 95,
+      "NO2": 61
+    }
+  },
+  {
+    "file": "data/raw/v2_quetta/v2_quetta_sat_2024.csv",
+    "sizeBytes": 63878,
+    "rows": 366,
+    "cols": 9,
+    "headers": [
+      "system:index",
+      "AOD_055",
+      "Aerosol_Index",
+      "CO",
+      "NO2",
+      "date",
+      "location_id",
+      "station_name",
+      ".geo"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 1,
+    "stationCountById": 1,
+    "stationRowCounts": {
+      "PurpleAir_Quetta": 366
+    },
+    "dateRange": [
+      "2024-01-01",
+      "2024-12-31"
+    ],
+    "yearCounts": {},
+    "pm25": null,
+    "missing": {},
+    "neg9999": {
+      "AOD_055": 98,
+      "Aerosol_Index": 2,
+      "CO": 74,
+      "NO2": 55
+    }
+  },
+  {
+    "file": "data/raw/v2_quetta/v2_quetta_wx_2019.csv",
+    "sizeBytes": 403301,
+    "rows": 365,
+    "cols": 11,
+    "headers": [
+      "system:index",
+      "boundary_layer_height",
+      "date",
+      "dewpoint_temperature_2m",
+      "location_id",
+      "surface_pressure",
+      "temperature_2m",
+      "total_precipitation",
+      "u_component_of_wind_10m",
+      "v_component_of_wind_10m",
+      ".geo"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 0,
+    "stationCountById": 1,
+    "stationRowCounts": {},
+    "dateRange": [
+      "2019-01-01",
+      "2019-12-31"
+    ],
+    "yearCounts": {},
+    "pm25": null,
+    "missing": {},
+    "neg9999": {}
+  },
+  {
+    "file": "data/raw/v2_quetta/v2_quetta_wx_2020.csv",
+    "sizeBytes": 404325,
+    "rows": 366,
+    "cols": 11,
+    "headers": [
+      "system:index",
+      "boundary_layer_height",
+      "date",
+      "dewpoint_temperature_2m",
+      "location_id",
+      "surface_pressure",
+      "temperature_2m",
+      "total_precipitation",
+      "u_component_of_wind_10m",
+      "v_component_of_wind_10m",
+      ".geo"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 0,
+    "stationCountById": 1,
+    "stationRowCounts": {},
+    "dateRange": [
+      "2020-01-01",
+      "2020-12-31"
+    ],
+    "yearCounts": {},
+    "pm25": null,
+    "missing": {},
+    "neg9999": {}
+  },
+  {
+    "file": "data/raw/v2_quetta/v2_quetta_wx_2021.csv",
+    "sizeBytes": 403037,
+    "rows": 365,
+    "cols": 11,
+    "headers": [
+      "system:index",
+      "boundary_layer_height",
+      "date",
+      "dewpoint_temperature_2m",
+      "location_id",
+      "surface_pressure",
+      "temperature_2m",
+      "total_precipitation",
+      "u_component_of_wind_10m",
+      "v_component_of_wind_10m",
+      ".geo"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 0,
+    "stationCountById": 1,
+    "stationRowCounts": {},
+    "dateRange": [
+      "2021-01-01",
+      "2021-12-31"
+    ],
+    "yearCounts": {},
+    "pm25": null,
+    "missing": {},
+    "neg9999": {}
+  },
+  {
+    "file": "data/raw/v2_quetta/v2_quetta_wx_2022.csv",
+    "sizeBytes": 403361,
+    "rows": 365,
+    "cols": 11,
+    "headers": [
+      "system:index",
+      "boundary_layer_height",
+      "date",
+      "dewpoint_temperature_2m",
+      "location_id",
+      "surface_pressure",
+      "temperature_2m",
+      "total_precipitation",
+      "u_component_of_wind_10m",
+      "v_component_of_wind_10m",
+      ".geo"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 0,
+    "stationCountById": 1,
+    "stationRowCounts": {},
+    "dateRange": [
+      "2022-01-01",
+      "2022-12-31"
+    ],
+    "yearCounts": {},
+    "pm25": null,
+    "missing": {},
+    "neg9999": {}
+  },
+  {
+    "file": "data/raw/v2_quetta/v2_quetta_wx_2023.csv",
+    "sizeBytes": 403259,
+    "rows": 365,
+    "cols": 11,
+    "headers": [
+      "system:index",
+      "boundary_layer_height",
+      "date",
+      "dewpoint_temperature_2m",
+      "location_id",
+      "surface_pressure",
+      "temperature_2m",
+      "total_precipitation",
+      "u_component_of_wind_10m",
+      "v_component_of_wind_10m",
+      ".geo"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 0,
+    "stationCountById": 1,
+    "stationRowCounts": {},
+    "dateRange": [
+      "2023-01-01",
+      "2023-12-31"
+    ],
+    "yearCounts": {},
+    "pm25": null,
+    "missing": {},
+    "neg9999": {}
+  },
+  {
+    "file": "data/raw/v2_quetta/v2_quetta_wx_2024.csv",
+    "sizeBytes": 404328,
+    "rows": 366,
+    "cols": 11,
+    "headers": [
+      "system:index",
+      "boundary_layer_height",
+      "date",
+      "dewpoint_temperature_2m",
+      "location_id",
+      "surface_pressure",
+      "temperature_2m",
+      "total_precipitation",
+      "u_component_of_wind_10m",
+      "v_component_of_wind_10m",
+      ".geo"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 0,
+    "stationCountById": 1,
+    "stationRowCounts": {},
+    "dateRange": [
+      "2024-01-01",
+      "2024-12-31"
+    ],
+    "yearCounts": {},
+    "pm25": null,
+    "missing": {},
+    "neg9999": {}
+  },
+  {
+    "file": "data/raw/v2_station/v2_station_sat_2019.csv",
+    "sizeBytes": 682377,
+    "rows": 4015,
+    "cols": 9,
+    "headers": [
+      "system:index",
+      "AOD_055",
+      "Aerosol_Index",
+      "CO",
+      "NO2",
+      "date",
+      "location_id",
+      "station_name",
+      ".geo"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 9,
+    "stationCountById": 11,
+    "stationRowCounts": {
+      "Peshawar": 365,
+      "Karachi": 365,
+      "US Diplomatic Post: Islamabad": 365,
+      "US Diplomatic Post: Lahore": 365,
+      "Islamabad": 365,
+      "Karachi, Pakistan": 365,
+      "Lahore": 365,
+      "Soomra Society, Scheme 33, Karachi": 1095,
+      "Farhan Shah Labs": 365
+    },
+    "dateRange": [
+      "2019-01-01",
+      "2019-12-31"
+    ],
+    "yearCounts": {},
+    "pm25": null,
+    "missing": {},
+    "neg9999": {
+      "AOD_055": 1947,
+      "Aerosol_Index": 11,
+      "CO": 1878,
+      "NO2": 1099
+    }
+  },
+  {
+    "file": "data/raw/v2_station/v2_station_sat_2020.csv",
+    "sizeBytes": 693094,
+    "rows": 4026,
+    "cols": 9,
+    "headers": [
+      "system:index",
+      "AOD_055",
+      "Aerosol_Index",
+      "CO",
+      "NO2",
+      "date",
+      "location_id",
+      "station_name",
+      ".geo"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 9,
+    "stationCountById": 11,
+    "stationRowCounts": {
+      "Peshawar": 366,
+      "Karachi": 366,
+      "US Diplomatic Post: Islamabad": 366,
+      "US Diplomatic Post: Lahore": 366,
+      "Islamabad": 366,
+      "Karachi, Pakistan": 366,
+      "Lahore": 366,
+      "Soomra Society, Scheme 33, Karachi": 1098,
+      "Farhan Shah Labs": 366
+    },
+    "dateRange": [
+      "2020-01-01",
+      "2020-12-31"
+    ],
+    "yearCounts": {},
+    "pm25": null,
+    "missing": {},
+    "neg9999": {
+      "AOD_055": 1938,
+      "Aerosol_Index": 3,
+      "CO": 1442,
+      "NO2": 837
+    }
+  },
+  {
+    "file": "data/raw/v2_station/v2_station_sat_2021.csv",
+    "sizeBytes": 689633,
+    "rows": 4015,
+    "cols": 9,
+    "headers": [
+      "system:index",
+      "AOD_055",
+      "Aerosol_Index",
+      "CO",
+      "NO2",
+      "date",
+      "location_id",
+      "station_name",
+      ".geo"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 9,
+    "stationCountById": 11,
+    "stationRowCounts": {
+      "Peshawar": 365,
+      "Karachi": 365,
+      "US Diplomatic Post: Islamabad": 365,
+      "US Diplomatic Post: Lahore": 365,
+      "Islamabad": 365,
+      "Karachi, Pakistan": 365,
+      "Lahore": 365,
+      "Soomra Society, Scheme 33, Karachi": 1095,
+      "Farhan Shah Labs": 365
+    },
+    "dateRange": [
+      "2021-01-01",
+      "2021-12-31"
+    ],
+    "yearCounts": {},
+    "pm25": null,
+    "missing": {},
+    "neg9999": {
+      "AOD_055": 1948,
+      "Aerosol_Index": 3,
+      "CO": 1587,
+      "NO2": 768
+    }
+  },
+  {
+    "file": "data/raw/v2_station/v2_station_sat_2022.csv",
+    "sizeBytes": 689070,
+    "rows": 4015,
+    "cols": 9,
+    "headers": [
+      "system:index",
+      "AOD_055",
+      "Aerosol_Index",
+      "CO",
+      "NO2",
+      "date",
+      "location_id",
+      "station_name",
+      ".geo"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 9,
+    "stationCountById": 11,
+    "stationRowCounts": {
+      "Peshawar": 365,
+      "Karachi": 365,
+      "US Diplomatic Post: Islamabad": 365,
+      "US Diplomatic Post: Lahore": 365,
+      "Islamabad": 365,
+      "Karachi, Pakistan": 365,
+      "Lahore": 365,
+      "Soomra Society, Scheme 33, Karachi": 1095,
+      "Farhan Shah Labs": 365
+    },
+    "dateRange": [
+      "2022-01-01",
+      "2022-12-31"
+    ],
+    "yearCounts": {},
+    "pm25": null,
+    "missing": {},
+    "neg9999": {
+      "AOD_055": 1494,
+      "CO": 1669,
+      "NO2": 897
+    }
+  },
+  {
+    "file": "data/raw/v2_station/v2_station_sat_2023.csv",
+    "sizeBytes": 684820,
+    "rows": 4015,
+    "cols": 9,
+    "headers": [
+      "system:index",
+      "AOD_055",
+      "Aerosol_Index",
+      "CO",
+      "NO2",
+      "date",
+      "location_id",
+      "station_name",
+      ".geo"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 9,
+    "stationCountById": 11,
+    "stationRowCounts": {
+      "Peshawar": 365,
+      "Karachi": 365,
+      "US Diplomatic Post: Islamabad": 365,
+      "US Diplomatic Post: Lahore": 365,
+      "Islamabad": 365,
+      "Karachi, Pakistan": 365,
+      "Lahore": 365,
+      "Soomra Society, Scheme 33, Karachi": 1095,
+      "Farhan Shah Labs": 365
+    },
+    "dateRange": [
+      "2023-01-01",
+      "2023-12-31"
+    ],
+    "yearCounts": {},
+    "pm25": null,
+    "missing": {},
+    "neg9999": {
+      "AOD_055": 1693,
+      "CO": 1743,
+      "NO2": 974
+    }
+  },
+  {
+    "file": "data/raw/v2_station/v2_station_sat_2024.csv",
+    "sizeBytes": 687094,
+    "rows": 4026,
+    "cols": 9,
+    "headers": [
+      "system:index",
+      "AOD_055",
+      "Aerosol_Index",
+      "CO",
+      "NO2",
+      "date",
+      "location_id",
+      "station_name",
+      ".geo"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 9,
+    "stationCountById": 11,
+    "stationRowCounts": {
+      "Peshawar": 366,
+      "Karachi": 366,
+      "US Diplomatic Post: Islamabad": 366,
+      "US Diplomatic Post: Lahore": 366,
+      "Islamabad": 366,
+      "Karachi, Pakistan": 366,
+      "Lahore": 366,
+      "Soomra Society, Scheme 33, Karachi": 1098,
+      "Farhan Shah Labs": 366
+    },
+    "dateRange": [
+      "2024-01-01",
+      "2024-12-31"
+    ],
+    "yearCounts": {},
+    "pm25": null,
+    "missing": {},
+    "neg9999": {
+      "AOD_055": 1631,
+      "Aerosol_Index": 23,
+      "CO": 1655,
+      "NO2": 970
+    }
+  },
+  {
+    "file": "data/raw/v2_station/v2_station_wx_2019.csv",
+    "sizeBytes": 4439090,
+    "rows": 4015,
+    "cols": 11,
+    "headers": [
+      "system:index",
+      "boundary_layer_height",
+      "date",
+      "dewpoint_temperature_2m",
+      "location_id",
+      "surface_pressure",
+      "temperature_2m",
+      "total_precipitation",
+      "u_component_of_wind_10m",
+      "v_component_of_wind_10m",
+      ".geo"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 0,
+    "stationCountById": 11,
+    "stationRowCounts": {},
+    "dateRange": [
+      "2019-01-01",
+      "2019-12-31"
+    ],
+    "yearCounts": {},
+    "pm25": null,
+    "missing": {},
+    "neg9999": {}
+  },
+  {
+    "file": "data/raw/v2_station/v2_station_wx_2020.csv",
+    "sizeBytes": 4451085,
+    "rows": 4026,
+    "cols": 11,
+    "headers": [
+      "system:index",
+      "boundary_layer_height",
+      "date",
+      "dewpoint_temperature_2m",
+      "location_id",
+      "surface_pressure",
+      "temperature_2m",
+      "total_precipitation",
+      "u_component_of_wind_10m",
+      "v_component_of_wind_10m",
+      ".geo"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 0,
+    "stationCountById": 11,
+    "stationRowCounts": {},
+    "dateRange": [
+      "2020-01-01",
+      "2020-12-31"
+    ],
+    "yearCounts": {},
+    "pm25": null,
+    "missing": {},
+    "neg9999": {}
+  },
+  {
+    "file": "data/raw/v2_station/v2_station_wx_2021.csv",
+    "sizeBytes": 4438753,
+    "rows": 4015,
+    "cols": 11,
+    "headers": [
+      "system:index",
+      "boundary_layer_height",
+      "date",
+      "dewpoint_temperature_2m",
+      "location_id",
+      "surface_pressure",
+      "temperature_2m",
+      "total_precipitation",
+      "u_component_of_wind_10m",
+      "v_component_of_wind_10m",
+      ".geo"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 0,
+    "stationCountById": 11,
+    "stationRowCounts": {},
+    "dateRange": [
+      "2021-01-01",
+      "2021-12-31"
+    ],
+    "yearCounts": {},
+    "pm25": null,
+    "missing": {},
+    "neg9999": {}
+  },
+  {
+    "file": "data/raw/v2_station/v2_station_wx_2022.csv",
+    "sizeBytes": 4439877,
+    "rows": 4015,
+    "cols": 11,
+    "headers": [
+      "system:index",
+      "boundary_layer_height",
+      "date",
+      "dewpoint_temperature_2m",
+      "location_id",
+      "surface_pressure",
+      "temperature_2m",
+      "total_precipitation",
+      "u_component_of_wind_10m",
+      "v_component_of_wind_10m",
+      ".geo"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 0,
+    "stationCountById": 11,
+    "stationRowCounts": {},
+    "dateRange": [
+      "2022-01-01",
+      "2022-12-31"
+    ],
+    "yearCounts": {},
+    "pm25": null,
+    "missing": {},
+    "neg9999": {}
+  },
+  {
+    "file": "data/raw/v2_station/v2_station_wx_2023.csv",
+    "sizeBytes": 4439520,
+    "rows": 4015,
+    "cols": 11,
+    "headers": [
+      "system:index",
+      "boundary_layer_height",
+      "date",
+      "dewpoint_temperature_2m",
+      "location_id",
+      "surface_pressure",
+      "temperature_2m",
+      "total_precipitation",
+      "u_component_of_wind_10m",
+      "v_component_of_wind_10m",
+      ".geo"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 0,
+    "stationCountById": 11,
+    "stationRowCounts": {},
+    "dateRange": [
+      "2023-01-01",
+      "2023-12-31"
+    ],
+    "yearCounts": {},
+    "pm25": null,
+    "missing": {},
+    "neg9999": {}
+  },
+  {
+    "file": "data/raw/v2_station/v2_station_wx_2024.csv",
+    "sizeBytes": 4450810,
+    "rows": 4026,
+    "cols": 11,
+    "headers": [
+      "system:index",
+      "boundary_layer_height",
+      "date",
+      "dewpoint_temperature_2m",
+      "location_id",
+      "surface_pressure",
+      "temperature_2m",
+      "total_precipitation",
+      "u_component_of_wind_10m",
+      "v_component_of_wind_10m",
+      ".geo"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 0,
+    "stationCountById": 11,
+    "stationRowCounts": {},
+    "dateRange": [
+      "2024-01-01",
+      "2024-12-31"
+    ],
+    "yearCounts": {},
+    "pm25": null,
+    "missing": {},
+    "neg9999": {}
+  },
+  {
+    "file": "data/supplementary/PurpleAir_Quetta_Supplementary.csv",
+    "sizeBytes": 71853,
+    "rows": 987,
+    "cols": 8,
+    "headers": [
+      "time_stamp",
+      "humidity",
+      "temperature",
+      "pm2.5_atm",
+      "sensor_index",
+      "latitude",
+      "longitude",
+      "date_utc"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 0,
+    "stationCountById": 0,
+    "stationRowCounts": {},
+    "dateRange": [
+      "2019-11-07",
+      "2024-12-31"
+    ],
+    "yearCounts": {},
+    "pm25": null,
+    "missing": {},
+    "neg9999": {}
+  },
+  {
+    "file": "data/supplementary/quetta_external_test_v1.csv",
+    "sizeBytes": 63410,
+    "rows": 987,
+    "cols": 7,
+    "headers": [
+      "date",
+      "pa_raw",
+      "pa_rh",
+      "pa_corr",
+      "pred_xgb",
+      "pred_monthly",
+      "AOD_055"
+    ],
+    "dupRows": 0,
+    "stationCountByName": 0,
+    "stationCountById": 0,
+    "stationRowCounts": {},
+    "dateRange": [
+      "2019-11-07",
+      "2024-12-31"
+    ],
+    "yearCounts": {},
+    "pm25": null,
+    "missing": {
+      "AOD_055": 263
+    },
+    "neg9999": {}
+  }
+]

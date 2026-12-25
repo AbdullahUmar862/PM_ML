@@ -1,0 +1,73 @@
+// Real FastAPI data layer. Connects directly to backend/main.py.
+// Set VITE_API_URL in .env to point to a different backend host.
+export const API = (import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000').replace(/\/$/, '');
+export const IS_SAMPLE = false;
+
+export const DISTRICTS = [
+  ['lahore', 'Lahore', 'لاہور', 'punjab', 31.55, 74.34, 'Lahore'],
+  ['faisalabad', 'Faisalabad', 'فیصل آباد', 'punjab', 31.42, 73.08, 'Lahore'],
+  ['gujranwala', 'Gujranwala', 'گوجرانوالہ', 'punjab', 32.16, 74.19, 'Lahore'],
+  ['rawalpindi', 'Rawalpindi', 'راولپنڈی', 'punjab', 33.60, 73.05, 'Islamabad'],
+  ['multan', 'Multan', 'ملتان', 'punjab', 30.20, 71.47, 'Lahore'],
+  ['bahawalpur', 'Bahawalpur', 'بہاولپور', 'punjab', 29.40, 71.68, 'Lahore'],
+  ['sargodha', 'Sargodha', 'سرگودھا', 'punjab', 32.08, 72.67, 'Islamabad'],
+  ['sialkot', 'Sialkot', 'سیالکوٹ', 'punjab', 32.49, 74.53, 'Sialkot_area'],
+  ['islamabad', 'Islamabad', 'اسلام آباد', 'ict', 33.68, 73.05, 'Islamabad'],
+  ['peshawar', 'Peshawar', 'پشاور', 'kp', 34.01, 71.58, 'Peshawar'],
+  ['abbottabad', 'Abbottabad', 'ایبٹ آباد', 'kp', 34.17, 73.22, 'Islamabad'],
+  ['dikhan', 'D.I. Khan', 'ڈیرہ اسماعیل خان', 'kp', 31.83, 70.90, 'Peshawar'],
+  ['karachi', 'Karachi', 'کراچی', 'sindh', 24.86, 67.01, 'Karachi'],
+  ['hyderabad', 'Hyderabad', 'حیدرآباد', 'sindh', 25.40, 68.36, 'Karachi'],
+  ['sukkur', 'Sukkur', 'سکھر', 'sindh', 27.71, 68.85, 'Karachi'],
+  ['quetta', 'Quetta', 'کوئٹہ', 'balochistan', 30.18, 66.98, 'Quetta'],
+  ['gwadar', 'Gwadar', 'گوادر', 'balochistan', 25.12, 62.33, 'Karachi'],
+  ['gilgit', 'Gilgit', 'گلگت', 'gb', 35.92, 74.31, null],
+  ['skardu', 'Skardu', 'سکردو', 'gb', 35.29, 75.63, null],
+  ['muzaffarabad', 'Muzaffarabad', 'مظفرآباد', 'ajk', 34.37, 73.47, 'Islamabad'],
+].map(([id, en, ur, province, lat, lon, cityKey]) => ({ id, en, ur, province, lat, lon, cityKey }));
+
+async function fetchJson(path, options) {
+  const res = await fetch(`${API}${path}`, options);
+  if (!res.ok) {
+    let msg = `HTTP ${res.status}`;
+    try { const j = await res.json(); if (j.detail) msg = j.detail; } catch { /* ignore */ }
+    throw new Error(msg);
+  }
+  return res.json();
+}
+
+export const getHistory = (days = 30, mode = 'live') => fetchJson(`/history?days=${days}&mode=${mode}`);
+export const getLivePredict = (cityId, modelName, refresh = false) => {
+  const params = new URLSearchParams();
+  if (modelName) params.set('model_name', modelName);
+  if (refresh) params.set('refresh', 'true');
+  const q = params.size ? `?${params}` : '';
+  return fetchJson(`/api/live/predict/${encodeURIComponent(cityId)}${q}`);
+};
+export const getStations = () => fetchJson('/api/stations');
+export const getPm25History = ({ city, granularity = 'monthly', includeEstimates = false, startDate, endDate }) => {
+  const p = new URLSearchParams({ granularity, include_estimates: String(includeEstimates) });
+  if (city) p.set('city', city);
+  if (startDate) p.set('start_date', startDate);
+  if (endDate) p.set('end_date', endDate);
+  return fetchJson(`/api/pm25/history?${p}`);
+};
+export const getFeatures = ({ city, date, limit = 10 }) => {
+  const p = new URLSearchParams({ limit: String(limit) });
+  if (city) p.set('city', city);
+  if (date) p.set('date', date);
+  return fetchJson(`/api/features?${p}`);
+};
+export const runPredict = (payload) =>
+  fetchJson('/api/predict', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+export const getModels = () => fetchJson('/api/models');
+export const getModelPerformance = () => fetchJson('/api/models/performance');
+export const getDatasets = () => fetchJson('/api/datasets');
+export const getMapGeoJson = (date) => fetchJson(date ? `/api/map?date=${encodeURIComponent(date)}` : '/api/map');
+export const getPredictionValidation = (city) =>
+  fetchJson(`/api/predictions/validation${city ? `?city=${encodeURIComponent(city)}&limit=100` : '?limit=100'}`);
+export const figureUrl = (name) => `${API}/api/figures/${name}`;

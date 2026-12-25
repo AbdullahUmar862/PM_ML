@@ -1,0 +1,13 @@
+model,RMSE,MAE,R2_pooled,R2_mean_of_folds,scheme
+Monthly mean,71.38,47.07,0.08,-0.6,A) Leave-one-CITY-out (unseen city)
+MLR,138.3,80.01,-2.46,-14.35,A) Leave-one-CITY-out (unseen city)
+RandomForest,54.69,32.07,0.46,0.28,A) Leave-one-CITY-out (unseen city)
+XGBoost,54.47,32.98,0.46,0.29,A) Leave-one-CITY-out (unseen city)
+Monthly mean,68.24,39.98,0.3,0.29,B) Forward in time (unseen year)
+MLR,76.87,32.31,0.11,0.04,B) Forward in time (unseen year)
+RandomForest,49.78,24.72,0.63,0.62,B) Forward in time (unseen year)
+XGBoost,48.98,23.75,0.64,0.63,B) Forward in time (unseen year)
+Monthly mean,61.91,38.89,0.32,0.32,"C) Naive random 10-fold (leaky, for comparison only)"
+MLR,45.83,25.04,0.63,0.64,"C) Naive random 10-fold (leaky, for comparison only)"
+RandomForest,37.82,19.4,0.75,0.76,"C) Naive random 10-fold (leaky, for comparison only)"
+XGBoost,36.19,18.84,0.77,0.78,"C) Naive random 10-fold (leaky, for comparison only)"

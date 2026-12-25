@@ -1,0 +1,87 @@
+{
+  "max_pm25_diff_master_v2_vs_openaq": 0.0,
+  "dataset_a": {
+    "rows": 24112,
+    "cols": 49,
+    "date_min": "2019-01-01",
+    "date_max": "2024-12-31",
+    "stations": 11,
+    "cities": [
+      "Islamabad",
+      "Karachi",
+      "Lahore",
+      "Peshawar",
+      "Sialkot_area"
+    ],
+    "duplicate_keys": 0,
+    "missing": {
+      "date_local_pkt": 14950,
+      "pm25": 15802,
+      "AOD_055": 10651,
+      "NO2": 5545,
+      "CO": 9974,
+      "Aerosol_Index": 40,
+      "NDVI": 16603,
+      "aod_rh_interaction": 10651,
+      "AOD_055_lag1": 10657,
+      "BLH_lag1": 11,
+      "wind_speed_lag1": 11,
+      "RH_lag1": 11
+    }
+  },
+  "dataset_b": {
+    "rows": 8310,
+    "clean_rows_excl_suspect": 8307,
+    "clean_rows_with_aod": 4781,
+    "suspect_rows_flagged": 3,
+    "cols": 49,
+    "date_min": "2019-05-22",
+    "date_max": "2024-12-30",
+    "stations": 11,
+    "rows_by_city": {
+      "Islamabad": 2540,
+      "Lahore": 2112,
+      "Karachi": 1821,
+      "Peshawar": 1805,
+      "Sialkot_area": 32
+    },
+    "rows_by_year": {
+      "2019": 859,
+      "2020": 1406,
+      "2021": 1119,
+      "2022": 1336,
+      "2023": 1548,
+      "2024": 2042
+    },
+    "pm25_stats": {
+      "min": 0.0,
+      "p25": 31.0,
+      "median": 51.2,
+      "mean": 75.93,
+      "p75": 91.3,
+      "p95": 230.0,
+      "max": 985.0,
+      "std": 73.61
+    },
+    "duplicate_keys": 0,
+    "missing": {
+      "AOD_055": 3526,
+      "NO2": 2041,
+      "CO": 3449,
+      "Aerosol_Index": 16,
+      "NDVI": 1336,
+      "aod_rh_interaction": 3526,
+      "AOD_055_lag1": 3522
+    }
+  },
+  "purpleair_quetta": {
+    "rows": 987,
+    "rows_with_aod": 724,
+    "date_min": "2019-11-07",
+    "date_max": "2024-12-31",
+    "pa_corrected_mean": 21.74,
+    "surface_pressure_min_pa": 80849.7,
+    "surface_pressure_max_pa": 82744.9
+  },
+  "openaq_all_stations_catalog": 585
+}

@@ -1,0 +1,4 @@
+variant,city_R2,city_RMSE,year_R2,year_RMSE,Quetta_RMSE,Quetta_bias,Quetta_Spearman
+V0 current features,0.41,55.0,0.66,42.9,47.8,11.2,0.13
+V1 pressure anomaly,0.19,64.1,0.64,44.3,61.7,33.9,0.21
+V2 no pressure,0.22,63.3,0.63,44.8,59.4,32.0,0.21

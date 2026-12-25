@@ -1,0 +1,18 @@
+{
+  "station_day_rows": 24112,
+  "measured_station_days": 8307,
+  "model_estimated_station_days": 15805,
+  "out_of_domain_rows": 437,
+  "date_range": [
+    "2019-01-01",
+    "2024-12-31"
+  ],
+  "geojson_features_latest": 12,
+  "primary_model": "XGBoost_Tuned",
+  "gap_fill_model": "XGBoost_AllDays",
+  "limitations": [
+    "Only 4 independent urban basins (Islamabad, Lahore, Karachi, Peshawar) + 32 Sialkot-area days have reference PM2.5 monitors.",
+    "Full national 1 km daily grid inference across ~800,000 pixels x 2,192 days requires Earth Engine / cluster batch export; this prototype serves exact station-day model estimates and GeoJSON snapshots with honest resolution disclosures.",
+    "High-altitude and arid basins (Quetta, Gilgit, Skardu) lie outside the training surface-pressure domain (918\u20131016 hPa)."
+  ]
+}
