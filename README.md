@@ -87,6 +87,16 @@ npm run dev       # http://localhost:5173
 python -m pytest tests/test_pipeline_and_api.py -v
 ```
 
+## Deploy the Frontend on Vercel
+
+The repository includes [`vercel.json`](vercel.json) for a Vite deployment:
+
+1. Import `AbdullahUmar862/PM_ML` into Vercel.
+2. Leave **Root Directory** at the repository root.
+3. Vercel will run `npm --prefix frontend install` and `npm --prefix frontend run build`.
+4. Set `VITE_API_URL` in Vercel project environment variables to the public HTTPS URL of the FastAPI backend.
+5. Redeploy the project.
+
 ---
 
 ## Documentation Index
