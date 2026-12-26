@@ -14,9 +14,16 @@ from typing import Any
 import joblib
 import numpy as np
 import pandas as pd
-import shap
-import torch
-import torch.nn as nn
+try:
+    import shap
+except ImportError:
+    shap = None
+try:
+    import torch
+    import torch.nn as nn
+except ImportError:
+    torch = None
+    nn = None
 
 from backend.app.services.aqi import pm25_to_aqi
 
@@ -25,36 +32,41 @@ SAVED = ROOT / "machine_learning" / "saved_models"
 REPORTS = ROOT / "reports" / "model_evaluation"
 
 
-class _PM25MLP(nn.Module):
-    def __init__(self, in_dim: int):
-        super().__init__()
-        self.net = nn.Sequential(
-            nn.Linear(in_dim, 64),
-            nn.ReLU(),
-            nn.Dropout(0.15),
-            nn.Linear(64, 32),
-            nn.ReLU(),
-            nn.Dropout(0.10),
-            nn.Linear(32, 1),
-        )
+if torch is not None:
+    class _PM25MLP(nn.Module):
+        def __init__(self, in_dim: int):
+            super().__init__()
+            self.net = nn.Sequential(
+                nn.Linear(in_dim, 64),
+                nn.ReLU(),
+                nn.Dropout(0.15),
+                nn.Linear(64, 32),
+                nn.ReLU(),
+                nn.Dropout(0.10),
+                nn.Linear(32, 1),
+            )
 
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return self.net(x).squeeze(-1)
+        def forward(self, x: torch.Tensor) -> torch.Tensor:
+            return self.net(x).squeeze(-1)
 
 
-class _LoadedFNN:
-    def __init__(self, path: Path):
-        ckpt = torch.load(path, map_location="cpu", weights_only=False)
-        self.imputer = ckpt["imputer"]
-        self.scaler = ckpt["scaler"]
-        self.model = _PM25MLP(ckpt["in_dim"])
-        self.model.load_state_dict(ckpt["state_dict"])
-        self.model.eval()
+    class _LoadedFNN:
+        def __init__(self, path: Path):
+            ckpt = torch.load(path, map_location="cpu", weights_only=False)
+            self.imputer = ckpt["imputer"]
+            self.scaler = ckpt["scaler"]
+            self.model = _PM25MLP(ckpt["in_dim"])
+            self.model.load_state_dict(ckpt["state_dict"])
+            self.model.eval()
 
-    def predict(self, X: pd.DataFrame) -> np.ndarray:
-        Xn = self.scaler.transform(self.imputer.transform(np.asarray(X, dtype=np.float32)))
-        with torch.no_grad():
-            return self.model(torch.tensor(Xn, dtype=torch.float32)).numpy()
+        def predict(self, X: pd.DataFrame) -> np.ndarray:
+            Xn = self.scaler.transform(self.imputer.transform(np.asarray(X, dtype=np.float32)))
+            with torch.no_grad():
+                return self.model(torch.tensor(Xn, dtype=torch.float32)).numpy()
+else:
+    class _LoadedFNN:
+        def __init__(self, path: Path):
+            raise ImportError("PyTorch is unavailable")
 
 
 class MLService:
@@ -63,7 +75,7 @@ class MLService:
         self.best_bundle: dict[str, Any] = {}
         self.alldays_bundle: dict[str, Any] = {}
         self.models: dict[str, Any] = {}
-        self.explainer: shap.TreeExplainer | None = None
+        self.explainer: Any = None
         self.explainer_model_name: str = ""
         self.eval_results: dict[str, Any] = {}
 
@@ -89,17 +101,18 @@ class MLService:
             if fp.exists():
                 self.models[name] = joblib.load(fp)
         fnn_path = SAVED / "fnn_mlp.pt"
-        if fnn_path.exists():
+        if fnn_path.exists() and torch is not None:
             self.models["FNN_MLP"] = _LoadedFNN(fnn_path)
 
         # Initialize SHAP TreeExplainer for best tree model (fallback to XGBoost)
         best_name = self.best_bundle["model_name"]
-        if best_name in ("XGBoost", "XGBoost_Tuned", "LightGBM", "RandomForest"):
-            self.explainer_model_name = best_name
-            self.explainer = shap.TreeExplainer(self.best_bundle["model"])
-        elif "XGBoost" in self.models:
-            self.explainer_model_name = "XGBoost"
-            self.explainer = shap.TreeExplainer(self.models["XGBoost"])
+        if shap is not None:
+            if best_name in ("XGBoost", "XGBoost_Tuned", "LightGBM", "RandomForest"):
+                self.explainer_model_name = best_name
+                self.explainer = shap.TreeExplainer(self.best_bundle["model"])
+            elif "XGBoost" in self.models:
+                self.explainer_model_name = "XGBoost"
+                self.explainer = shap.TreeExplainer(self.models["XGBoost"])
 
         self.loaded = True
 
