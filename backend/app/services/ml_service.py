@@ -107,6 +107,93 @@ class MLService:
     def features(self) -> list[str]:
         return self.best_bundle.get("features", [])
 
+    def predict_batch(self, payloads: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        """Fast batch inference for live time-series requests."""
+        self.load()
+        if not payloads:
+            return []
+
+        features = self.features
+        rows: list[dict[str, float]] = []
+        for payload in payloads:
+            row: dict[str, float] = {}
+            doy_sin = payload.get("doy_sin")
+            doy_cos = payload.get("doy_cos")
+            if (doy_sin is None or doy_cos is None) and payload.get("date"):
+                dt = pd.to_datetime(payload["date"])
+                doy = int(dt.dayofyear)
+                doy_sin = math.sin(2 * math.pi * doy / 365.25)
+                doy_cos = math.cos(2 * math.pi * doy / 365.25)
+            elif doy_sin is None or doy_cos is None:
+                doy_sin, doy_cos = 0.0, 1.0
+
+            for feature in features:
+                if feature == "doy_sin":
+                    val = doy_sin
+                elif feature == "doy_cos":
+                    val = doy_cos
+                else:
+                    val = payload.get(feature)
+                row[feature] = float(val) if val is not None else np.nan
+            rows.append(row)
+
+        X = pd.DataFrame(rows, columns=features)
+        best_name = self.best_bundle["model_name"]
+        model = self.best_bundle["model"]
+        alldays_model = self.alldays_bundle["model"]
+
+        pred_logs = np.empty(len(payloads), dtype=float)
+        chosen_names = np.empty(len(payloads), dtype=object)
+        used_fallback = np.zeros(len(payloads), dtype=bool)
+
+        aod_missing = X["AOD_055"].isna().to_numpy()
+        complete = ~aod_missing
+        if np.any(complete):
+            pred_logs[complete] = np.asarray(model.predict(X.loc[complete]), dtype=float)
+            chosen_names[complete] = best_name
+        if np.any(aod_missing):
+            pred_logs[aod_missing] = np.asarray(alldays_model.predict(X.loc[aod_missing]), dtype=float)
+            chosen_names[aod_missing] = self.alldays_bundle["model_name"]
+            used_fallback[aod_missing] = True
+
+        pred_pm25 = np.maximum(0.0, np.expm1(np.clip(pred_logs, -10, 10)))
+        q90 = float(self.best_bundle["interval_half_width_log"])
+        lower = np.maximum(0.0, np.expm1(pred_logs - q90))
+        upper = np.maximum(0.0, np.expm1(pred_logs + q90))
+
+        results = []
+        ranges = self.best_bundle.get("train_range_p01_p99", {})
+        p_lo, p_hi = ranges.get("surface_pressure", (91800, 101600))
+        for i, row in enumerate(rows):
+            sp_val = row.get("surface_pressure", np.nan)
+            sp_ood = not np.isnan(sp_val) and (sp_val < p_lo or sp_val > p_hi)
+            ood_features = [
+                feature for feature, (lo, hi) in ranges.items()
+                if not np.isnan(row[feature]) and (row[feature] < lo or row[feature] > hi)
+            ]
+            out_of_domain = sp_ood or len(ood_features) >= 3
+            doa_warning = None
+            if sp_ood:
+                doa_warning = (
+                    f"Surface pressure ({sp_val/100:.1f} hPa) is outside the plains training domain "
+                    f"({p_lo/100:.0f}–{p_hi/100:.0f} hPa). High-altitude/arid estimates carry high uncertainty."
+                )
+            elif len(ood_features) >= 3:
+                doa_warning = (
+                    f"Several inputs ({', '.join(ood_features)}) fall outside the 1st–99th percentile "
+                    "training range. Interpret prediction cautiously."
+                )
+            results.append({
+                "model_name": str(chosen_names[i]),
+                "predicted_pm25_ugm3": round(float(pred_pm25[i]), 2),
+                "lower_90_ugm3": round(float(lower[i]), 2),
+                "upper_90_ugm3": round(float(upper[i]), 2),
+                "used_all_days_fallback": bool(used_fallback[i]),
+                "out_of_domain": out_of_domain,
+                "doa_warning": doa_warning,
+            })
+        return results
+
     def predict(self, payload: dict[str, Any], include_shap: bool = True) -> dict[str, Any]:
         self.load()
         features = self.features

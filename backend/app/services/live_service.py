@@ -226,6 +226,7 @@ def fetch_live_pakistan_data(days: int = 30, force_refresh: bool = False) -> dic
             }
 
         city_pts = []
+        scheduled = []
         for dt_str in dates:
             month = int(dt_str[5:7])
             pr = prior_for(month)
@@ -269,18 +270,20 @@ def fetch_live_pakistan_data(days: int = 30, force_refresh: bool = False) -> dic
                 "total_precipitation": max(0.0, float(precip_m)),
             }
 
-            # Run OUR trained ML model live! (Only compute SHAP for today's reading for fast load)
-            pred_res = ml_service.predict(feat_payload, include_shap=is_today)
+            scheduled.append({
+                "date": dt_str,
+                "is_today": is_today,
+                "feat_payload": feat_payload,
+                "ref_pm25": ref_pm25,
+                "cur_live": cur_live,
+            })
+
+        batch_results = ml_service.predict_batch([item["feat_payload"] for item in scheduled])
+        for item, pred_res in zip(scheduled, batch_results):
+            dt_str = item["date"]
+            ref_pm25 = item["ref_pm25"]
             ml_pm = round(float(pred_res["predicted_pm25_ugm3"]), 1)
-
-            # For high-altitude/unmonitored cities where our plains-trained ML model is out-of-domain,
-            # use live atmospheric reference if available (and still expose ml_predicted_pm25 transparently).
-            use_live_ref = live_ok and ref_pm25 is not None and (pred_res["out_of_domain"] or is_today)
             display_pm = round(float(ref_pm25), 1) if (live_ok and ref_pm25 is not None) else ml_pm
-
-            # Note: blend policy -> display real-time live atmospheric PM2.5 when online (so numbers align closely
-            # with Google Weather / IQAir / live conditions across all 20 cities), while ALSO exposing our exact
-            # ML model estimate (`ml_predicted_pm25`), interval, and SHAP explanation!
             stype = (
                 "live_atmosphere" if (live_ok and ref_pm25 is not None)
                 else ("live_ml_estimate" if live_ok else "climatology_ml_estimate")
@@ -298,17 +301,26 @@ def fetch_live_pakistan_data(days: int = 30, force_refresh: bool = False) -> dic
                 "monitor_status": "live_all_cities" if live_ok else "climatology_fallback",
             })
 
-            if is_today:
+            if item["is_today"]:
+                today_payload = item["feat_payload"]
+                today_full = ml_service.predict(today_payload, include_shap=True)
+                today_ml_pm = round(float(today_full["predicted_pm25_ugm3"]), 1)
+                today_display = (
+                    round(float(ref_pm25), 1)
+                    if (live_ok and ref_pm25 is not None)
+                    else today_ml_pm
+                )
+                cur_live = item["cur_live"]
                 current_weather_by_city[cid] = {
-                    **feat_payload,
-                    "ml_prediction": pred_res,
+                    **today_payload,
+                    "ml_prediction": today_full,
                     "live_reference_pm25": round(float(ref_pm25), 1) if ref_pm25 is not None else None,
                     "live_reference_pm10": cur_live.get("pm10_ref"),
                     "live_reference_aqi": cur_live.get("us_aqi_ref"),
                     "live_observed_at": cur_live.get("time"),
                     "live_online": live_ok,
-                    "display_pm25": display_pm,
-                    "display_aqi": pm25_to_aqi(display_pm),
+                    "display_pm25": today_display,
+                    "display_aqi": pm25_to_aqi(today_display),
                 }
 
         series[cid] = city_pts

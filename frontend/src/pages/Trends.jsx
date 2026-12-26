@@ -12,6 +12,8 @@ export default function Trends({ data, selected, setSelected }) {
   const [gran, setGran] = useState('30d');
   const [dbRows, setDbRows] = useState([]);
   const [dbCity, setDbCity] = useState('Lahore');
+  const [historyLoading, setHistoryLoading] = useState(false);
+  const [historyError, setHistoryError] = useState('');
 
   const cityObj = DISTRICTS.find((d) => d.id === selected) || DISTRICTS[0];
   useEffect(() => {
@@ -20,9 +22,15 @@ export default function Trends({ data, selected, setSelected }) {
 
   useEffect(() => {
     if (gran === '30d') return;
+    setHistoryLoading(true);
+    setHistoryError('');
     getPm25History({ city: dbCity, granularity: gran, includeEstimates: false, startDate: '2022-01-01', endDate: '2026-12-31' })
-      .then((r) => setDbRows(r.rows || []))
-      .catch(() => setDbRows([]));
+      .then((r) => setDbRows((r.rows || []).filter((row) => row.avg_pm25 !== null && row.avg_pm25 !== undefined)))
+      .catch((e) => {
+        setDbRows([]);
+        setHistoryError(String(e.message || e));
+      })
+      .finally(() => setHistoryLoading(false));
   }, [gran, dbCity]);
 
   const series30 = (data.series[selected] || []).filter((p) => p.pm25 !== null && p.pm25 !== undefined);
@@ -82,6 +90,11 @@ export default function Trends({ data, selected, setSelected }) {
           </label>
         )}
       </div>
+      {historyLoading && gran !== '30d' && <p role="status">{t.loading}</p>}
+      {historyError && <div role="alert" className="warn-box">{historyError}</div>}
+      {!historyLoading && gran !== '30d' && !active.length && (
+        <div role="status" className="warn-box">No monthly or annual data is available for this city.</div>
+      )}
       <p className="sr-only" data-speak="">{summary}</p>
       <dl className="stats">
         {stats.map(([k, v, sub]) => <div key={k}><dt>{k}</dt><dd><strong><bdi>{v}</bdi></strong><span>{sub}</span></dd></div>)}
